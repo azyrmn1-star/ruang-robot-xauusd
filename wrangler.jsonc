@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ruang-robot-xauusd",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "ROBOT_DATA",
+      "id": "6b1e6b51c988467dbdc325143369c9c6"
+    }
+  ]
+}
