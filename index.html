@@ -39,15 +39,67 @@ document.getElementById('robot').innerHTML=R.map(([n,p,w,x,y],i)=>`<div class="r
 <g fill="#6ff3ff"><rect class="mata" x="40" y="31" width="9" height="11" rx="4"/><rect class="mata" x="61" y="31" width="9" height="11" rx="4"/></g>
 <path d="M36 70L20 88M74 70L90 88" stroke="${w}" stroke-width="10" stroke-linecap="round"/><path d="M30 88h50l-5-25H35Z" fill="#dfe6f7" stroke="#5a678c" stroke-width="2"/><rect x="24" y="88" width="62" height="6" rx="3" fill="#5a678c"/></svg>
 <div class="nama"><b>${n}</b><small>${p}</small></div></div>`).join('');
-const $=id=>document.getElementById(id);let seq=0,lihat=0;
-function muat(){const s=document.createElement('script');s.src='xau_room.js?'+Date.now();
- s.onload=s.onerror=()=>{s.remove();const d=window.XAU;
-  if(d){if(d.seq!==seq){seq=d.seq;lihat=Date.now();d.pesan.forEach((t,i)=>$('t'+i).textContent=t);
-    $('bias').textContent='';d.bias.forEach(b=>{const e=document.createElement('span');e.textContent=b;$('bias').append(e)})}
-   $('status').textContent=Date.now()-lihat<8000?'Tersambung ke MT5':'Data berhenti. Cek MT5 (boleh di-minimize, jangan ditutup).'}
-  setTimeout(muat,1000)};
- document.head.append(s)}
-setInterval(()=>{const g=Math.floor(Date.now()/5000)%4;R.forEach((_,i)=>$('r'+i).classList.toggle('aktif',i===g))},500);
-function skala(){$('panggung').style.transform=`translateX(-50%) scale(${Math.min(innerWidth/1200,innerHeight/800)})`}
-onresize=skala;skala();muat();
+
+const $ = id => document.getElementById(id);
+
+async function muat() {
+  try {
+    const response = await fetch(
+      "/api/mt5?cek=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    if (data.status !== "TERHUBUNG") {
+      throw new Error("Data MT5 belum tersedia");
+    }
+
+    $("status").textContent = "MT5 TERHUBUNG";
+
+    $("bias").textContent =
+      "Instrumen: " + data.symbol;
+
+    $("t0").textContent =
+      "Balance: " + data.balance;
+
+    $("t1").textContent =
+      "Equity: " + data.equity;
+
+    $("t2").textContent =
+      "Bid: " + data.bid;
+
+    $("t3").textContent =
+      "Ask: " + data.ask;
+
+    $("t0").textContent +=
+      " | Posisi: " + data.positions.length;
+
+  } catch (error) {
+    $("status").textContent = "MENUNGGU DATA MT5";
+    console.error("API MT5:", error);
+  }
+}
+
+setInterval(() => {
+  const g = Math.floor(Date.now() / 5000) % 4;
+  R.forEach((_, i) =>
+    $("r" + i).classList.toggle("aktif", i === g)
+  );
+}, 500);
+
+function skala() {
+  $("panggung").style.transform =
+    `translateX(-50%) scale(${Math.min(innerWidth/1200, innerHeight/800)})`;
+}
+
+onresize = skala;
+skala();
+muat();
+setInterval(muat, 3000);
+
 </script>
