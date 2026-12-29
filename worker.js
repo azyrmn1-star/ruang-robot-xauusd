@@ -48,6 +48,7 @@ canvas{width:100%;height:240px}
 <div class="k"><small>Menang / kalah</small><b id="mk">-</b></div>
 <div class="k"><small>Net 30 hari</small><b id="net">-</b></div>
 </div>
+<div class="k"><small>Kejadian terakhir swing</small><div id="event" class="y">-</div></div>
 <div class="k"><small>Posisi aktif</small><div id="pos"></div></div>
 <div class="k"><small>Menunggu (limit)</small><div id="ord"></div></div>
 <div class="k"><small>Swing</small><div id="swing">-</div><small style="margin-top:8px">Fibo</small><div id="fibo">-</div></div>
@@ -58,9 +59,15 @@ const aman = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";"
 let mata = "";
 const uang = x => x.toLocaleString("id-ID", { maximumFractionDigits: 2 }) + " " + mata;
 function nilai(id, x) { $(id).textContent = (x > 0 ? "+" : "") + uang(x); $(id).style.color = x < 0 ? "#ff6b6b" : "#3fe08f"; }
+// Label jika SL sudah di entry (BE) atau di zona profit (SL PLUS)
+function amankan(p) {
+  if (!p[3]) return "";
+  const s = p[0] === "BUY" ? p[3] - p[2] : p[2] - p[3];
+  return Math.abs(s) < 0.02 ? "• BE" : s > 0 ? "• SL PLUS" : "";
+}
 function daftar(id, a, untung) {
   $(id).innerHTML = a.length ? a.map(p => '<div class="p"><div><b class="' + (p[0].startsWith("BUY") ? "n" : "r") + '">' + aman(p[0]) +
-    "</b> " + p[1] + " lot<small>Entry " + p[2] + " · SL " + p[3] + " · TP " + p[4] + "</small></div>" +
+    "</b> " + p[1] + " lot " + (untung ? aman(amankan(p)) : "") + "<small>Entry " + p[2] + " · SL " + p[3] + " · TP " + p[4] + "</small></div>" +
     (untung ? '<b class="' + (p[5] < 0 ? "r" : "n") + '">' + aman(uang(p[5])) + "</b>" : "") + "</div>").join("") : "Tidak ada";
 }
 function grafik(d) {
@@ -92,7 +99,7 @@ async function muat() {
     const total = d.menang + d.kalah;
     $("rate").textContent = total ? Math.round(d.menang / total * 100) + "%" : "-";
     $("mk").textContent = d.menang + " / " + d.kalah;
-    $("swing").textContent = d.swing; $("fibo").textContent = d.fibo;
+    $("swing").textContent = d.swing; $("fibo").textContent = d.fibo; $("event").textContent = d.event || "-";
     daftar("pos", d.pos, true); daftar("ord", d.ord, false); grafik(d);
   } catch { $("status").textContent = "Gagal mengambil data"; $("status").className = "k r"; }
 }
