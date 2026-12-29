@@ -4,11 +4,7 @@
   "name": "ruang-robot-xauusd",
   "main": "worker.js",
   "compatibility_date": "2026-12-27",
-  "assets": {
-    "directory": ".",
-    "binding": "ASSET",
-    "not_found_handling": "single-page-application"
-  },
+
   "d1_databases": [
     {
       "binding": "DB",
@@ -16,10 +12,11 @@
       "database_id": "ebf4c899-d9f7-4153-9c73-57e0a60629cb"
     }
   ],
+
   "kv_namespaces": [
     {
       "binding": "ROBOT_DATA",
-      "id": "6b1e6b51c984867dbdc325143369c9c6"
+      "id": "6b1e6b51c988467dbdbc325143369c9c6"
     }
   ]
 }
