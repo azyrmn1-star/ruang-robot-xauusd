@@ -1,8 +1,14 @@
+
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ruang-robot-xauusd",
   "main": "worker.js",
   "compatibility_date": "2026-12-27",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
   "d1_databases": [
     {
       "binding": "DB",
@@ -11,3 +17,4 @@
     }
   ]
 }
+
