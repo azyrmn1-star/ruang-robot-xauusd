@@ -1,12 +1,19 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruang Robot XAUUSD</title>
+
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruang Robot XAUUSD</title>
 <style>
 body{margin:0;background:linear-gradient(#e9eef9,#cfd9ef);min-height:100vh;overflow:hidden;font:14px/1.4 "Segoe UI",system-ui,sans-serif;color:#17264f}
 #panggung{position:absolute;left:50%;top:0;width:1200px;height:800px;transform-origin:top center}
 .bg{position:absolute;inset:0}
 .robot{position:absolute;width:250px;text-align:center;animation:jalan 9s ease-in-out infinite alternate}
-.balon{height:92px;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 30px rgba(50,80,160,.25),inset 0 1px 12px rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.balon{min-height:92px;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.35);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 30px rgba(50,80,160,.25);display:flex;align-items:center;justify-content:center;transition:transform .3s}
 .aktif .balon{transform:scale(1.07);border-color:#ff9a3c;box-shadow:0 0 26px rgba(255,154,60,.65)}
-.nama{display:inline-block;padding:3px 14px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid #fff}.nama b{display:block}.nama small{color:#52618c}
+.nama{display:inline-block;padding:3px 14px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid #fff}
+.nama b{display:block}.nama small{color:#52618c}
 .robot svg{display:block;margin:4px auto}
 .kaki{animation:langkah .6s infinite alternate;transform-box:fill-box;transform-origin:top}.k2{animation-delay:-.6s}
 .mata{animation:kedip 4s infinite;transform-box:fill-box;transform-origin:center}
@@ -17,89 +24,126 @@ body{margin:0;background:linear-gradient(#e9eef9,#cfd9ef);min-height:100vh;overf
 #atas span{display:inline-block;margin:2px;padding:3px 12px;border-radius:10px;background:rgba(255,255,255,.6);border:1px solid #fff}
 @media(prefers-reduced-motion:reduce){.robot,.kaki{animation:none}}
 </style>
+</head>
+<body>
 <div id="panggung">
 <svg class="bg" viewBox="0 0 1200 800">
-<path d="M600 250L1150 525 600 790 50 525Z" fill="#7f9fe0"/><path d="M600 225L1150 500 600 765 50 500Z" fill="#a9c1f2"/>
-<g stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="14 12"><path d="M600 450L300 360M600 450L900 360M600 450L330 610M600 450L870 610"><animate attributeName="stroke-dashoffset" from="52" to="0" dur="1.4s" repeatCount="indefinite"/></path></g>
-<g fill="#6f8fd8"><ellipse cx="600" cy="490" rx="100" ry="46"/><ellipse cx="600" cy="465" rx="90" ry="40" fill="#b9cdf8"/><ellipse cx="600" cy="440" rx="80" ry="35" fill="#8aa8e8"/><rect x="588" y="270" width="24" height="170"/></g>
-<g fill="#8fb0ee"><circle cx="535" cy="240" r="55"/><circle cx="605" cy="200" r="75"/><circle cx="675" cy="240" r="55"/><rect x="535" y="235" width="140" height="60" rx="25"/></g>
-<rect x="545" y="190" width="120" height="85" rx="12" fill="#fff" opacity=".75"/><path d="M558 256l24-22 18 10 22-36 28 14" fill="none" stroke="#e59a1c" stroke-width="5"/>
-<g fill="#1c2747" stroke="#e8eefc" stroke-width="6"><rect x="90" y="455" width="110" height="75" rx="8"/><rect x="1000" y="455" width="110" height="75" rx="8"/><rect x="465" y="660" width="110" height="70" rx="8"/><rect x="650" y="660" width="110" height="70" rx="8"/></g>
-<path d="M102 510l20-18 18 10 22-28 26 12M1012 505h20v-25h15v35h20v-45h15v30M478 680h70M478 695h45M478 710h80M665 715l25-30 22 14 35-28" fill="none" stroke="#57e39a" stroke-width="4"/>
+<path d="M600 250L1150 525 600 790 50 525Z" fill="#7f9fe0"/>
+<path d="M600 225L1150 500 600 765 50 500Z" fill="#a9c1f2"/>
+<g stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="14 12">
+<path d="M600 450L300 360M600 450L900 360M600 450L330 610M600 450L870 610">
+<animate attributeName="stroke-dashoffset" from="52" to="0" dur="1.4s" repeatCount="indefinite"/>
+</path></g>
+<g fill="#6f8fd8">
+<ellipse cx="600" cy="490" rx="100" ry="46"/>
+<ellipse cx="600" cy="465" rx="90" ry="40" fill="#b9cdf8"/>
+<ellipse cx="600" cy="440" rx="80" ry="35" fill="#8aa8e8"/>
+<rect x="588" y="270" width="24" height="170"/>
+</g>
+<g fill="#8fb0ee">
+<circle cx="535" cy="240" r="55"/><circle cx="605" cy="200" r="75"/>
+<circle cx="675" cy="240" r="55"/><rect x="535" y="235" width="140" height="60" rx="25"/>
+</g>
+<rect x="545" y="190" width="120" height="85" rx="12" fill="#fff" opacity=".75"/>
+<path d="M558 256l24-22 18 10 22-36 28 14" fill="none" stroke="#e59a1c" stroke-width="5"/>
+<g fill="#1c2747" stroke="#e8eefc" stroke-width="6">
+<rect x="90" y="455" width="110" height="75" rx="8"/>
+<rect x="1000" y="455" width="110" height="75" rx="8"/>
+<rect x="465" y="660" width="110" height="70" rx="8"/>
+<rect x="650" y="660" width="110" height="70" rx="8"/>
+</g>
 </svg>
-<div id="atas"><span id="status">Menunggu data MT5…</span><div id="bias"></div></div>
+<div id="atas">
+<span id="status">Menghubungkan server...</span>
+<div id="bias"></div>
+</div>
 <div id="robot"></div>
 </div>
+
 <script>
-const R=[['Retire','Analis Market','#ff963c',170,150],['Ayanokouji','Penjaga Risk Reward','#dc4650',780,150],['Jinwoo','Analis News','#825adc',170,450],['Baymax','Pengambil Keputusan','#28b496',780,450]];
-document.getElementById('robot').innerHTML=R.map(([n,p,w,x,y],i)=>`<div class="robot" id="r${i}" style="left:${x}px;top:${y}px;animation-delay:-${i*2.3}s"><div class="balon" id="t${i}">Menunggu…</div>
-<svg width="110" height="145" viewBox="0 0 110 145"><ellipse cx="55" cy="138" rx="34" ry="6" opacity=".18"/><path d="M55 16V5" stroke="#5a678c" stroke-width="3"/><circle cx="55" cy="5" r="5" fill="${w}"/>
-<g fill="#5a678c"><rect class="kaki" x="38" y="103" width="12" height="32" rx="6"/><rect class="kaki k2" x="60" y="103" width="12" height="32" rx="6"/></g>
-<rect x="32" y="62" width="46" height="46" rx="13" fill="${w}"/><rect x="21" y="14" width="68" height="47" rx="17" fill="#f4f7ff" stroke="#b7c3e2" stroke-width="2"/><rect x="30" y="23" width="50" height="28" rx="11" fill="#151d36"/>
-<g fill="#6ff3ff"><rect class="mata" x="40" y="31" width="9" height="11" rx="4"/><rect class="mata" x="61" y="31" width="9" height="11" rx="4"/></g>
-<path d="M36 70L20 88M74 70L90 88" stroke="${w}" stroke-width="10" stroke-linecap="round"/><path d="M30 88h50l-5-25H35Z" fill="#dfe6f7" stroke="#5a678c" stroke-width="2"/><rect x="24" y="88" width="62" height="6" rx="3" fill="#5a678c"/></svg>
-<div class="nama"><b>${n}</b><small>${p}</small></div></div>`).join('');
+const R=[
+['Retire','Monitoring Balance','#ff963c',170,150],
+['Ayanokouji','Monitoring Equity','#dc4650',780,150],
+['Jinwoo','Monitoring Harga','#825adc',170,450],
+['Baymax','Monitoring Posisi','#28b496',780,450]
+];
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-async function muat() {
-  try {
-    const response = await fetch(
-      "/api/mt5?cek=" + Date.now(),
-      { cache: "no-store" }
-    );
+const fmt=(v)=>typeof v==="number"
+? v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})
+: "-";
 
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
+$("robot").innerHTML=R.map(([n,p,w,x,y],i)=>`
+<div class="robot" id="r${i}" style="left:${x}px;top:${y}px;animation-delay:-${i*2.3}s">
+<div class="balon" id="t${i}">Menunggu data...</div>
+<svg width="110" height="145" viewBox="0 0 110 145">
+<ellipse cx="55" cy="138" rx="34" ry="6" opacity=".18"/>
+<path d="M55 16V5" stroke="#5a678c" stroke-width="3"/>
+<circle cx="55" cy="5" r="5" fill="${w}"/>
+<g fill="#5a678c">
+<rect class="kaki" x="38" y="103" width="12" height="32" rx="6"/>
+<rect class="kaki k2" x="60" y="103" width="12" height="32" rx="6"/>
+</g>
+<rect x="32" y="62" width="46" height="46" rx="13" fill="${w}"/>
+<rect x="21" y="14" width="68" height="47" rx="17" fill="#f4f7ff" stroke="#b7c3e2" stroke-width="2"/>
+<rect x="30" y="23" width="50" height="28" rx="11" fill="#151d36"/>
+<g fill="#6ff3ff">
+<rect class="mata" x="40" y="31" width="9" height="11" rx="4"/>
+<rect class="mata" x="61" y="31" width="9" height="11" rx="4"/>
+</g>
+<path d="M36 70L20 88M74 70L90 88" stroke="${w}" stroke-width="10" stroke-linecap="round"/>
+<path d="M30 88h50l-5-25H35Z" fill="#dfe6f7" stroke="#5a678c" stroke-width="2"/>
+<rect x="24" y="88" width="62" height="6" rx="3" fill="#5a678c"/>
+</svg>
+<div class="nama"><b>${n}</b><small>${p}</small></div>
+</div>`).join('');
 
-    const data = await response.json();
+async function muat(){
+try{
+const response=await fetch("/api/data?cek="+Date.now(),{cache:"no-store"});
+if(!response.ok)throw new Error("HTTP "+response.status);
 
-    if (data.status !== "TERHUBUNG") {
-      throw new Error("Data MT5 belum tersedia");
-    }
+const hasil=await response.json();
+const data=hasil.data;
 
-    $("status").textContent = "MT5 TERHUBUNG";
+if(!data||data.status!=="TERHUBUNG")
+throw new Error("Data MT5 belum tersedia");
 
-    $("bias").textContent =
-      "Instrumen: " + data.symbol;
+$("status").textContent="MT5 TERHUBUNG";
+$("bias").textContent="Instrumen: "+(data.symbol||"-");
 
-    $("t0").textContent =
-      "Balance: " + data.balance;
+$("t0").textContent="Balance: "+fmt(data.balance);
+$("t1").textContent="Equity: "+fmt(data.equity);
+$("t2").textContent="Bid: "+fmt(data.bid)+" | Ask: "+fmt(data.ask);
+$("t3").textContent="Posisi aktif: "+(data.positions?.length??0);
 
-    $("t1").textContent =
-      "Equity: " + data.equity;
-
-    $("t2").textContent =
-      "Bid: " + data.bid;
-
-    $("t3").textContent =
-      "Ask: " + data.ask;
-
-    $("t0").textContent +=
-      " | Posisi: " + data.positions.length;
-
-  } catch (error) {
-    $("status").textContent = "MENUNGGU DATA MT5";
-    console.error("API MT5:", error);
-  }
+const umur=Number(hasil.umur||0);
+if(umur>30){
+$("status").textContent="DATA MT5 KEDALUWARSA";
+$("bias").textContent="Terakhir diperbarui "+umur+" detik lalu";
 }
 
-setInterval(() => {
-  const g = Math.floor(Date.now() / 5000) % 4;
-  R.forEach((_, i) =>
-    $("r" + i).classList.toggle("aktif", i === g)
-  );
-}, 500);
-
-function skala() {
-  $("panggung").style.transform =
-    `translateX(-50%) scale(${Math.min(innerWidth/1200, innerHeight/800)})`;
+}catch(error){
+$("status").textContent="GAGAL MENGAMBIL DATA";
+$("bias").textContent=error.message;
+console.error("API MT5:",error);
+}
 }
 
-onresize = skala;
+setInterval(()=>{
+const g=Math.floor(Date.now()/5000)%4;
+R.forEach((_,i)=>$("r"+i).classList.toggle("aktif",i===g));
+},500);
+
+function skala(){
+$("panggung").style.transform=
+`translateX(-50%) scale(${Math.min(innerWidth/1200,innerHeight/800)})`;
+}
+onresize=skala;
 skala();
 muat();
-setInterval(muat, 3000);
-
+setInterval(muat,3000);
 </script>
+</body>
+</html>
